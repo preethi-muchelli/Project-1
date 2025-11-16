@@ -1,0 +1,50 @@
+import java.util.Scanner;
+
+class Student {
+    String name;
+    int roll;
+    int[] marks = new int[3];
+    int total = 0;
+    double avg;
+    char grade;
+
+    void calculate() {
+        for (int m : marks) total += m;
+        avg = total / 3.0;
+        if (avg >= 90) grade = 'A';
+        else if (avg >= 75) grade = 'B';
+        else if (avg >= 50) grade = 'C';
+        else grade = 'F';
+    }
+
+    void display() {
+        System.out.printf("%s\t%d\t%d\t%.2f\t%c\n", name, roll, total, avg, grade);
+    }
+}
+
+public class StudentResultAnalyzer {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+        Student[] s = new Student[n];
+
+        for (int i = 0; i < n; i++) {
+            s[i] = new Student();
+            System.out.println("\nEnter details for student " + (i + 1) + ":");
+            System.out.print("Name: ");
+            s[i].name = sc.next();
+            System.out.print("Roll Number: ");
+            s[i].roll = sc.nextInt();
+            for (int j = 0; j < 3; j++) {
+                System.out.print("Marks in subject " + (j + 1) + ": ");
+                s[i].marks[j] = sc.nextInt();
+            }
+            s[i].calculate();
+        }
+
+        System.out.println("\n--- Student Result Summary ---");
+        System.out.println("Name\tRoll\tTotal\tAverage\tGrade");
+        for (Student st : s) st.display();
+    }
+}
